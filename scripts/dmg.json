@@ -1,0 +1,11 @@
+{
+  "title": "RustyDraw",
+  "icon": "target/RustyDraw.app/Contents/Resources/AppIcon.icns",
+  "background": "target/dmg-background.png",
+  "window": {"size": {"width": 640, "height": 400}},
+  "icon-size": 112,
+  "contents": [
+    {"x": 148, "y": 190, "type": "file", "path": "target/RustyDraw.app"},
+    {"x": 492, "y": 190, "type": "link", "path": "/Applications"}
+  ]
+}

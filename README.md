@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+    <a href="#download-for-macos"><strong>Download for macOS</strong></a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="#examples">Examples</a> ·
     <a href="#cli">CLI</a> ·
@@ -41,6 +42,26 @@ Node.js adapter are separate downloads.
 | **An AI agent** | Use MCP to generate a first draft or change a saved diagram without moving existing shapes. |
 | **A design review** | Export SVG or PNG, or present full screen with a laser pointer and temporary ink. |
 
+## Download for macOS
+
+**[View downloads on GitHub Releases](https://github.com/Brayantcw/RustyDraw/releases)**
+
+Choose the installer for your Mac under **Assets**. If no release is listed yet,
+[build from source](#quick-start). Check **Apple menu > About This Mac** to find your chip.
+
+| Mac | Installer | ZIP archive |
+| --- | --- | --- |
+| Apple Silicon (M-series) | `RustyDraw-arm64.dmg` | `RustyDraw-arm64.zip` |
+| Intel | `RustyDraw-x86_64.dmg` | `RustyDraw-x86_64.zip` |
+
+Open the DMG, drag **RustyDraw** into **Applications**, then eject the disk image.
+For the ZIP, unpack it and move the app into **Applications**. Neither requires Rust or Node.js.
+
+> [!IMPORTANT]
+> These builds are ad-hoc signed, not notarized by Apple. Compare `shasum -a 256 RustyDraw-arm64.dmg`
+> (substitute your filename) with `SHA256SUMS` on the same release. If macOS blocks the first launch,
+> only approve a build you trust via **System Settings > Privacy & Security > Open Anyway**.
+
 ## Quick start
 
 On macOS (Apple Silicon or Intel), install the [Xcode Command Line Tools](https://developer.apple.com/xcode/resources/)
@@ -59,7 +80,7 @@ Choose **Menu > Examples** to explore a built-in diagram, or **Menu > Open** and
 <details>
 <summary><strong>Install RustyDraw.app in Applications</strong></summary>
 
-There is no signed binary release yet. Build the app bundle from the repository root:
+Build the app bundle from the repository root:
 
 ```sh
 ./scripts/bundle.sh
@@ -305,6 +326,19 @@ npm test --prefix agent
 The README screenshots are taken from the app itself. Start it with
 `RUSTYDRAW_CAPTURE_DIR=/some/folder` set, then press F12 (or write an image name into a file
 called `shoot` in that folder) to save the window as a PNG there.
+
+### Packaging and releases
+
+On macOS, install [uv](https://docs.astral.sh/uv/) for the isolated DMG builder.
+Run `./scripts/bundle.sh` followed by `bash scripts/package.sh` from the repository root.
+The second step packages the existing app for its native architecture, verifies the mounted
+DMG and extracted ZIP, and writes both archives and `SHA256SUMS` to `target/dist/`.
+
+Use **Actions > macOS release > Run workflow** to test both architectures and download
+the workflow artifacts without publishing. After review, pushing a version tag matching
+the Cargo package version (for example, `v0.1.0`) triggers the [release workflow](.github/workflows/release.yml).
+It runs Rust and MCP tests on both architectures and publishes a GitHub Release with
+generated notes, four archives, and a combined checksum file only if both builds pass.
 
 <details>
 <summary><strong>Project layout</strong></summary>
