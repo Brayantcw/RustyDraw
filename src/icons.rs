@@ -9,6 +9,41 @@ use std::sync::OnceLock;
 
 /// How many icons may be rasterized per frame, so scrolling a big pack stays smooth.
 const PER_FRAME: usize = 10;
+const PREVIEW_LIMIT: usize = 256;
+const ASSET_LIMIT: usize = 64;
+
+#[derive(Default)]
+struct TextureCache {
+    entries: HashMap<String, (Option<TextureHandle>, u64)>,
+    frame: u64,
+}
+
+impl TextureCache {
+    fn begin_frame(&mut self, limit: usize) {
+        if self.entries.len() > limit {
+            self.entries.retain(|_, (_, last_seen)| *last_seen == self.frame);
+        }
+        self.frame = self.frame.wrapping_add(1);
+    }
+
+    fn texture(&mut self, ctx: &egui::Context, key: &str, px: u32, budget: &mut usize, load: impl FnOnce() -> Option<Vec<u8>>) -> Option<TextureId> {
+        if let Some((texture, last_seen)) = self.entries.get_mut(key) {
+            *last_seen = self.frame;
+            return texture.as_ref().map(TextureHandle::id);
+        }
+        if *budget == 0 {
+            ctx.request_repaint();
+            return None;
+        }
+        *budget -= 1;
+        let texture = load()
+            .and_then(|bytes| rasterize(&bytes, px))
+            .map(|img| ctx.load_texture(key, img, TextureOptions::LINEAR));
+        let id = texture.as_ref().map(TextureHandle::id);
+        self.entries.insert(key.to_owned(), (texture, self.frame));
+        id
+    }
+}
 
 #[derive(Clone, Debug)]
 pub struct IconEntry {
@@ -25,7 +60,8 @@ pub struct IconEntry {
 pub struct IconLibrary {
     pub folders: Vec<PathBuf>,
     pub entries: Vec<IconEntry>,
-    textures: HashMap<String, Option<TextureHandle>>,
+    previews: TextureCache,
+    assets: TextureCache,
     budget: usize,
 }
 
@@ -63,9 +99,13 @@ impl IconLibrary {
     }
 
     pub fn packs(&self) -> Vec<String> {
-        let mut v: Vec<String> = self.entries.iter().map(|e| e.pack.clone()).collect();
-        v.dedup();
-        v
+        let mut packs = Vec::new();
+        for entry in &self.entries {
+            if packs.last() != Some(&entry.pack) {
+                packs.push(entry.pack.clone());
+            }
+        }
+        packs
     }
 
     /// Adds a folder of icons; returns how many icons it brought.
@@ -144,34 +184,18 @@ impl IconLibrary {
 
     pub fn begin_frame(&mut self) {
         self.budget = PER_FRAME;
+        self.previews.begin_frame(PREVIEW_LIMIT);
+        self.assets.begin_frame(ASSET_LIMIT);
     }
 
     /// Texture for an icon file in the library, rasterized on first use.
     pub fn texture_for_file(&mut self, ctx: &egui::Context, entry: &IconEntry) -> Option<TextureId> {
-        let path = entry.path.clone();
-        self.texture(ctx, &format!("file:{}", entry.key), 96, || std::fs::read(&path).ok())
+        self.previews.texture(ctx, &entry.key, 96, &mut self.budget, || std::fs::read(&entry.path).ok())
     }
 
     /// Texture for an icon embedded in a document.
     pub fn texture_for_asset(&mut self, ctx: &egui::Context, key: &str, data_uri: &str) -> Option<TextureId> {
-        self.texture(ctx, &format!("asset:{key}"), 256, || decode_data_uri(data_uri))
-    }
-
-    fn texture(&mut self, ctx: &egui::Context, key: &str, px: u32, load: impl FnOnce() -> Option<Vec<u8>>) -> Option<TextureId> {
-        if let Some(t) = self.textures.get(key) {
-            return t.as_ref().map(|t| t.id());
-        }
-        if self.budget == 0 {
-            ctx.request_repaint();
-            return None;
-        }
-        self.budget -= 1;
-        let tex = load()
-            .and_then(|bytes| rasterize(&bytes, px))
-            .map(|img| ctx.load_texture(key, img, TextureOptions::LINEAR));
-        let id = tex.as_ref().map(|t| t.id());
-        self.textures.insert(key.to_owned(), tex);
-        id
+        self.assets.texture(ctx, key, 256, &mut self.budget, || decode_data_uri(data_uri))
     }
 }
 
@@ -365,6 +389,21 @@ fn category_title(dir: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn texture_pressure_keeps_visible_entries() {
+        let mut cache = super::TextureCache::default();
+        let ctx = eframe::egui::Context::default();
+        let mut budget = 2;
+        for key in ["visible", "old"] {
+            cache.texture(&ctx, key, 16, &mut budget, || None);
+        }
+        cache.begin_frame(2);
+        cache.texture(&ctx, "visible", 16, &mut budget, || panic!("cache miss"));
+        cache.begin_frame(1);
+        assert!(cache.entries.contains_key("visible"));
+        assert!(!cache.entries.contains_key("old"));
+    }
+
     use super::*;
 
     #[test]

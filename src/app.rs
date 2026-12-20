@@ -127,6 +127,7 @@ pub struct RustyDraw {
     /// Where each arrow's label sits.
     pub labels: HashMap<Id, Pos2>,
     routes_key: u64,
+    labels_key: u64,
     /// Style given to new shapes; follows the last style the user picked.
     pub new_style: Style,
     pub new_route: crate::model::Route,
@@ -169,6 +170,7 @@ impl RustyDraw {
             routes: HashMap::new(),
             labels: HashMap::new(),
             routes_key: 0,
+            labels_key: 0,
             new_style: Style::default(),
             new_route: crate::model::Route::Elbow,
             icons: IconLibrary::load(),
@@ -226,13 +228,18 @@ impl RustyDraw {
 
     /// Recomputes arrow paths when any shape or arrow moved or changed.
     pub fn update_routes(&mut self) {
+        if self.doc.arrows.is_empty() {
+            self.routes.clear();
+            self.labels.clear();
+            return;
+        }
         let mut h = std::collections::hash_map::DefaultHasher::new();
+        let mut label_hash = std::collections::hash_map::DefaultHasher::new();
         for s in &self.doc.shapes {
             s.id.hash(&mut h);
-            for v in [s.pos[0], s.pos[1], s.size[0], s.size[1], s.style.font_size] {
+            for v in [s.pos[0], s.pos[1], s.size[0], s.size[1], s.hit_rect().max.y] {
                 v.to_bits().hash(&mut h);
             }
-            s.label.len().hash(&mut h);
             s.kind.hash(&mut h);
         }
         for a in &self.doc.arrows {
@@ -245,13 +252,21 @@ impl RustyDraw {
                 }
             }
             std::mem::discriminant(&a.route).hash(&mut h);
-            a.label.hash(&mut h);
-            a.style.font_size.to_bits().hash(&mut h);
+            if !a.label.is_empty() {
+                a.id.hash(&mut label_hash);
+                a.label.hash(&mut label_hash);
+                a.style.font_size.to_bits().hash(&mut label_hash);
+            }
         }
         let key = h.finish();
-        if key != self.routes_key || self.routes.len() != self.doc.arrows.len() {
+        let labels_key = label_hash.finish();
+        let reroute = key != self.routes_key || self.routes.len() != self.doc.arrows.len();
+        if reroute {
             self.routes_key = key;
             self.routes = routing::route_all(&self.doc);
+        }
+        if reroute || labels_key != self.labels_key {
+            self.labels_key = labels_key;
             self.labels = routing::label_positions(&self.doc, &self.routes);
         }
     }

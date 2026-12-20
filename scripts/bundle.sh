@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 cargo build --release
 APP=target/RustyDraw.app/Contents
 mkdir -p "$APP/MacOS" "$APP/Resources"
-cp target/release/rustydraw "$APP/MacOS/rustydraw"
+/usr/bin/strip -S -x -o "$APP/MacOS/rustydraw" target/release/rustydraw
 # App icon: render assets/icon.svg at every size and pack it as .icns.
 rm -rf target/AppIcon.iconset
 cargo run --quiet --release --example app_icon -- assets/icon.svg target/AppIcon.iconset
@@ -23,4 +23,6 @@ cat > "$APP/Info.plist" <<PLIST
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
+/usr/bin/codesign --force --sign - target/RustyDraw.app
+/usr/bin/codesign --verify --strict target/RustyDraw.app
 echo "Built target/RustyDraw.app"

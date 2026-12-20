@@ -7,10 +7,9 @@ use crate::render::{self, HANDLE, INK, SELECT, View};
 use crate::routing;
 use crate::ui::LibItem;
 use eframe::egui::{
-    self, Color32, CursorIcon, FontId, Key, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, TextureId, Vec2,
+    self, Color32, CursorIcon, FontId, Key, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, Vec2,
     pos2, vec2,
 };
-use std::collections::HashMap;
 
 pub enum Drag {
     None,
@@ -410,25 +409,12 @@ impl RustyDraw {
             s.size = [g.size().x + 8.0, g.size().y + 4.0];
         }
 
-        // Icon images.
-        let mut tex: HashMap<Id, TextureId> = HashMap::new();
-        for s in self.doc.shapes.iter().filter(|s| s.kind == Kind::Icon) {
-            if let Some(key) = &s.icon
-                && let Some(data) = self.doc.assets.get(key)
-                && let Some(t) = self.icons.texture_for_asset(ctx, key, data)
-            {
-                tex.insert(s.id, t);
-            }
-        }
-
         let editing_shape = match self.editing {
             Some(Sel::Shape(id)) => Some(id),
             _ => None,
         };
-        let order = self.doc.paint_order();
-        let (groups, nodes): (Vec<&Shape>, Vec<&Shape>) = order.into_iter().partition(|s| s.kind.is_container());
-        for s in groups {
-            render::draw_shape(&p, view, s, editing_shape != Some(s.id), tex.get(&s.id).copied());
+        for shape in self.doc.shapes.iter().filter(|shape| shape.kind.is_container()) {
+            render::draw_shape(&p, view, shape, editing_shape != Some(shape.id), None);
         }
         for a in &self.doc.arrows {
             if let Some(pts) = self.routes.get(&a.id) {
@@ -436,8 +422,17 @@ impl RustyDraw {
                 render::draw_arrow(&p, view, a, pts, self.labels.get(&a.id).copied(), selected, self.editing != Some(Sel::Arrow(a.id)));
             }
         }
-        for s in nodes {
-            render::draw_shape(&p, view, s, editing_shape != Some(s.id), tex.get(&s.id).copied());
+        for shape in self.doc.shapes.iter().filter(|shape| !shape.kind.is_container()) {
+            let texture = if shape.kind == Kind::Icon
+                && p.clip_rect().intersects(view.rect(shape.rect()))
+                && let Some(key) = &shape.icon
+                && let Some(data) = self.doc.assets.get(key)
+            {
+                self.icons.texture_for_asset(ctx, key, data)
+            } else {
+                None
+            };
+            render::draw_shape(&p, view, shape, editing_shape != Some(shape.id), texture);
         }
 
         self.paint_selection(&p, view);
