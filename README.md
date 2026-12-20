@@ -1,4 +1,8 @@
-# RustyDraw
+<p align="center">
+  <img src="assets/icon.svg" alt="RustyDraw app icon" width="160">
+</p>
+
+<h1 align="center">RustyDraw</h1>
 
 A lightweight, native macOS diagramming app written in Rust, in the spirit of Excalidraw but
 built for software, AI and cloud architecture diagrams. It has architecture components
@@ -141,3 +145,5 @@ called `shoot` in that folder) to save the window as a PNG there.
     src/export.rs      PNG export and clipboard image
     src/present.rs     presentation mode: laser pointer, pen, highlighter
     src/sample.rs      example diagrams (RAG, AWS, Azure, Google Cloud references)
+    assets/icon.svg    app icon source
+    examples/app_icon.rs  renders the icon into the .icns used by scripts/bundle.sh

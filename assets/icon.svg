@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#2a2f6b"/>
+      <stop offset="1" stop-color="#11132b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#6d74ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6d74ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse" x="12" y="12">
+      <circle cx="22" cy="22" r="3.2" fill="#ffffff" fill-opacity="0.10"/>
+    </pattern>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b93ff"/>
+      <stop offset="1" stop-color="#5b63f0"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3ee0c4"/>
+      <stop offset="1" stop-color="#14a88f"/>
+    </linearGradient>
+    <linearGradient id="rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a3d"/>
+      <stop offset="1" stop-color="#d9480f"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="12" result="b"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+  </defs>
+
+  <!-- Tile -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#dots)"/>
+  </g>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="184.5" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="3"/>
+
+  <g transform="translate(512 512) scale(0.9) translate(-544 -512)">
+  <!-- Connections -->
+  <g fill="none" stroke="#e9ecff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M430 330 H530 Q548 330 548 348 V512 H590"/>
+    <path d="M430 694 H530 Q548 694 548 676 V512"/>
+  </g>
+  <path d="M584 474 L640 512 L584 550 Z" fill="#e9ecff" stroke="#e9ecff" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Services -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="252" width="236" height="156" rx="38" fill="url(#blue)"/>
+    <rect x="200" y="616" width="236" height="156" rx="38" fill="url(#teal)"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-opacity="0.95">
+    <path d="M248 312 H388"/>
+    <path d="M248 352 H330" stroke-opacity="0.6"/>
+    <path d="M248 676 H388"/>
+    <path d="M248 716 H330" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- Database -->
+  <g filter="url(#shadow)">
+    <path d="M652 400 V624 A118 40 0 0 0 888 624 V400 Z" fill="url(#rust)"/>
+    <ellipse cx="770" cy="400" rx="118" ry="40" fill="#ffa266"/>
+  </g>
+  <path d="M652 476 A118 40 0 0 0 888 476 M652 552 A118 40 0 0 0 888 552" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="12"/>
+  </g>
+</svg>

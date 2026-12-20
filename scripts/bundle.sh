@@ -4,8 +4,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 cargo build --release
 APP=target/RustyDraw.app/Contents
-mkdir -p "$APP/MacOS"
+mkdir -p "$APP/MacOS" "$APP/Resources"
 cp target/release/rustydraw "$APP/MacOS/rustydraw"
+# App icon: render assets/icon.svg at every size and pack it as .icns.
+rm -rf target/AppIcon.iconset
+cargo run --quiet --release --example app_icon -- assets/icon.svg target/AppIcon.iconset
+iconutil -c icns target/AppIcon.iconset -o "$APP/Resources/AppIcon.icns"
 cat > "$APP/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -14,6 +18,7 @@ cat > "$APP/Info.plist" <<PLIST
 <key>CFBundleIdentifier</key><string>dev.rustydraw.app</string>
 <key>CFBundleExecutable</key><string>rustydraw</string>
 <key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleShortVersionString</key><string>0.1.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
