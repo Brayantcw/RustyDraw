@@ -8,6 +8,7 @@
 
 <p align="center">
     <img alt="Platform: macOS" src="https://img.shields.io/badge/platform-macOS-24292f">
+    <img alt="Apple Silicon app: about 13 MB" src="https://img.shields.io/badge/Apple%20Silicon%20app-~13%20MB-1769aa">
     <img alt="Rust 1.88 or later" src="https://img.shields.io/badge/Rust-1.88%2B-b94718">
     <img alt="MCP over stdio" src="https://img.shields.io/badge/MCP-stdio-007a70">
 </p>
@@ -27,6 +28,10 @@ RustyDraw is a native macOS editor and a headless Rust CLI. Start with a blank c
 a small JSON graph, or an infrastructure file. The result is an editable diagram:
 move a service, and its arrows stay connected. The editor and CLI run locally without
 an account, API key, or Node.js installation.
+
+**About 13 MB on Apple Silicon.** That's the complete, uncompressed macOS app bundle
+built with [the release script](scripts/bundle.sh). Optional cloud icon packs and the
+Node.js adapter are separate downloads.
 
 | Start with | What you can do |
 | --- | --- |
