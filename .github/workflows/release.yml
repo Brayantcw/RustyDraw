@@ -21,13 +21,15 @@ jobs:
             runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
       - name: Check architecture and release version
         run: |
           test "$(uname -m)" = '${{ matrix.arch }}'
@@ -45,7 +47,7 @@ jobs:
       - name: Test MCP against the shipping binary
         run: RUSTYDRAW_BIN="$PWD/target/RustyDraw.app/Contents/MacOS/rustydraw" npm test --prefix agent
       - run: bash scripts/package.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: RustyDraw-${{ matrix.arch }}
           path: target/dist/
@@ -58,7 +60,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: RustyDraw-*
           path: packages
