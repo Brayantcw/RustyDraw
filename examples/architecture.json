@@ -1,0 +1,16 @@
+{
+  "direction": "right",
+  "nodes": [
+    {"id": "web", "kind": "Client", "label": "Web app"},
+    {"id": "api", "kind": "ApiGateway"},
+    {"id": "agent", "kind": "Agent", "label": "Support agent"},
+    {"id": "search", "kind": "VectorDb", "label": "Knowledge base"},
+    {"id": "model", "kind": "Llm"}
+  ],
+  "edges": [
+    {"from": "web", "to": "api", "label": "HTTPS"},
+    {"from": "api", "to": "agent"},
+    {"from": "agent", "to": "search", "label": "Retrieve"},
+    {"from": "agent", "to": "model", "label": "Generate"}
+  ]
+}

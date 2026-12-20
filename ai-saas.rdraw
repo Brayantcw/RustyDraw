@@ -1,0 +1,1509 @@
+{
+  "shapes": [
+    {
+      "id": 1,
+      "kind": {
+        "Component": "User"
+      },
+      "pos": [
+        -45.0,
+        0.0
+      ],
+      "size": [
+        90.0,
+        100.0
+      ],
+      "label": "Customers",
+      "style": {
+        "stroke": [
+          91,
+          107,
+          127,
+          255
+        ],
+        "fill": [
+          235,
+          237,
+          239,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 2,
+      "kind": {
+        "Component": "Vpc"
+      },
+      "pos": [
+        -782.0,
+        266.4
+      ],
+      "size": [
+        1564.0,
+        2302.0
+      ],
+      "label": "AI SaaS | Production VPC | Multi-AZ",
+      "style": {
+        "stroke": [
+          47,
+          111,
+          214,
+          255
+        ],
+        "fill": [
+          244,
+          247,
+          252,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 3,
+      "kind": {
+        "Component": "Cluster"
+      },
+      "pos": [
+        -210.0,
+        330.4
+      ],
+      "size": [
+        420.0,
+        388.0
+      ],
+      "label": "Public ingress",
+      "style": {
+        "stroke": [
+          13,
+          148,
+          136,
+          255
+        ],
+        "fill": [
+          242,
+          249,
+          249,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": true,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 4,
+      "kind": {
+        "Component": "Cluster"
+      },
+      "pos": [
+        -302.0,
+        862.4
+      ],
+      "size": [
+        604.0,
+        388.0
+      ],
+      "label": "API tier",
+      "style": {
+        "stroke": [
+          13,
+          148,
+          136,
+          255
+        ],
+        "fill": [
+          242,
+          249,
+          249,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": true,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 5,
+      "kind": {
+        "Component": "Cluster"
+      },
+      "pos": [
+        -742.0,
+        1501.4
+      ],
+      "size": [
+        537.0,
+        388.0
+      ],
+      "label": "Private data",
+      "style": {
+        "stroke": [
+          13,
+          148,
+          136,
+          255
+        ],
+        "fill": [
+          242,
+          249,
+          249,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": true,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 6,
+      "kind": {
+        "Component": "Cluster"
+      },
+      "pos": [
+        -133.0,
+        1394.4
+      ],
+      "size": [
+        875.0,
+        602.0
+      ],
+      "label": "AI tier",
+      "style": {
+        "stroke": [
+          13,
+          148,
+          136,
+          255
+        ],
+        "fill": [
+          242,
+          249,
+          249,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": true,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 7,
+      "kind": {
+        "Component": "Cluster"
+      },
+      "pos": [
+        -270.0,
+        2140.4
+      ],
+      "size": [
+        540.0,
+        388.0
+      ],
+      "label": "Ops",
+      "style": {
+        "stroke": [
+          13,
+          148,
+          136,
+          255
+        ],
+        "fill": [
+          242,
+          249,
+          249,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": true,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 8,
+      "kind": {
+        "Component": "LoadBalancer"
+      },
+      "pos": [
+        -170.0,
+        394.4
+      ],
+      "size": [
+        271.0,
+        70.0
+      ],
+      "label": "WAF + TLS load balancer",
+      "style": {
+        "stroke": [
+          14,
+          132,
+          138,
+          255
+        ],
+        "fill": [
+          226,
+          240,
+          240,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 9,
+      "kind": {
+        "Component": "Client"
+      },
+      "pos": [
+        -147.5,
+        608.4
+      ],
+      "size": [
+        226.0,
+        70.0
+      ],
+      "label": "Web frontend / BFF",
+      "style": {
+        "stroke": [
+          91,
+          107,
+          127,
+          255
+        ],
+        "fill": [
+          235,
+          237,
+          239,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 10,
+      "kind": {
+        "Component": "ApiGateway"
+      },
+      "pos": [
+        -144.5,
+        926.4
+      ],
+      "size": [
+        289.0,
+        70.0
+      ],
+      "label": "API gateway | Rate limits",
+      "style": {
+        "stroke": [
+          79,
+          70,
+          229,
+          255
+        ],
+        "fill": [
+          233,
+          232,
+          251,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 11,
+      "kind": {
+        "Component": "Service"
+      },
+      "pos": [
+        -262.0,
+        1140.4
+      ],
+      "size": [
+        235.0,
+        70.0
+      ],
+      "label": "OIDC identity + MFA",
+      "style": {
+        "stroke": [
+          47,
+          111,
+          214,
+          255
+        ],
+        "fill": [
+          230,
+          237,
+          250,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 12,
+      "kind": {
+        "Component": "Service"
+      },
+      "pos": [
+        45.0,
+        1140.4
+      ],
+      "size": [
+        217.0,
+        70.0
+      ],
+      "label": "Tenant API | RBAC",
+      "style": {
+        "stroke": [
+          47,
+          111,
+          214,
+          255
+        ],
+        "fill": [
+          230,
+          237,
+          250,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 13,
+      "kind": {
+        "Component": "Database"
+      },
+      "pos": [
+        -702.0,
+        1565.4
+      ],
+      "size": [
+        235.0,
+        70.0
+      ],
+      "label": "PostgreSQL HA | RLS",
+      "style": {
+        "stroke": [
+          46,
+          139,
+          87,
+          255
+        ],
+        "fill": [
+          229,
+          241,
+          234,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 14,
+      "kind": {
+        "Component": "Cache"
+      },
+      "pos": [
+        -395.0,
+        1565.4
+      ],
+      "size": [
+        150.0,
+        70.0
+      ],
+      "label": "Redis HA",
+      "style": {
+        "stroke": [
+          209,
+          75,
+          61,
+          255
+        ],
+        "fill": [
+          249,
+          233,
+          231,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 15,
+      "kind": {
+        "Component": "Storage"
+      },
+      "pos": [
+        -582.0,
+        1779.4
+      ],
+      "size": [
+        217.0,
+        70.0
+      ],
+      "label": "Encrypted backups",
+      "style": {
+        "stroke": [
+          63,
+          154,
+          63,
+          255
+        ],
+        "fill": [
+          231,
+          242,
+          231,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 16,
+      "kind": {
+        "Component": "Queue"
+      },
+      "pos": [
+        205.0,
+        1458.4
+      ],
+      "size": [
+        199.0,
+        70.0
+      ],
+      "label": "Durable AI jobs",
+      "style": {
+        "stroke": [
+          194,
+          59,
+          128,
+          255
+        ],
+        "fill": [
+          247,
+          231,
+          239,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 17,
+      "kind": {
+        "Component": "Queue"
+      },
+      "pos": [
+        51.5,
+        1672.4
+      ],
+      "size": [
+        172.0,
+        70.0
+      ],
+      "label": "Dead letters",
+      "style": {
+        "stroke": [
+          194,
+          59,
+          128,
+          255
+        ],
+        "fill": [
+          247,
+          231,
+          239,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 18,
+      "kind": {
+        "Component": "Agent"
+      },
+      "pos": [
+        295.5,
+        1672.4
+      ],
+      "size": [
+        262.0,
+        70.0
+      ],
+      "label": "AI agents | Guardrails",
+      "style": {
+        "stroke": [
+          123,
+          77,
+          214,
+          255
+        ],
+        "fill": [
+          239,
+          233,
+          250,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 19,
+      "kind": {
+        "Component": "Storage"
+      },
+      "pos": [
+        -93.0,
+        1886.4
+      ],
+      "size": [
+        217.0,
+        70.0
+      ],
+      "label": "Encrypted results",
+      "style": {
+        "stroke": [
+          63,
+          154,
+          63,
+          255
+        ],
+        "fill": [
+          231,
+          242,
+          231,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 20,
+      "kind": {
+        "Component": "VectorDb"
+      },
+      "pos": [
+        196.0,
+        1886.4
+      ],
+      "size": [
+        208.0,
+        70.0
+      ],
+      "label": "Tenant vector DB",
+      "style": {
+        "stroke": [
+          142,
+          68,
+          173,
+          255
+        ],
+        "fill": [
+          241,
+          232,
+          245,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 21,
+      "kind": {
+        "Component": "Llm"
+      },
+      "pos": [
+        476.0,
+        1886.4
+      ],
+      "size": [
+        226.0,
+        70.0
+      ],
+      "label": "LLM inference pool",
+      "style": {
+        "stroke": [
+          123,
+          77,
+          214,
+          255
+        ],
+        "fill": [
+          239,
+          233,
+          250,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 22,
+      "kind": {
+        "Component": "Service"
+      },
+      "pos": [
+        -90.5,
+        2204.4
+      ],
+      "size": [
+        181.0,
+        70.0
+      ],
+      "label": "OpenTelemetry",
+      "style": {
+        "stroke": [
+          47,
+          111,
+          214,
+          255
+        ],
+        "fill": [
+          230,
+          237,
+          250,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    },
+    {
+      "id": 23,
+      "kind": {
+        "Component": "Tool"
+      },
+      "pos": [
+        -230.0,
+        2418.4
+      ],
+      "size": [
+        460.0,
+        70.0
+      ],
+      "label": "Monitoring | SLO dashboards + on-call alerts",
+      "style": {
+        "stroke": [
+          106,
+          90,
+          205,
+          255
+        ],
+        "fill": [
+          237,
+          235,
+          249,
+          255
+        ],
+        "stroke_width": 1.5,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      },
+      "styled": true
+    }
+  ],
+  "arrows": [
+    {
+      "id": 24,
+      "from": {
+        "Shape": 1
+      },
+      "to": {
+        "Shape": 8
+      },
+      "label": "HTTPS",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 25,
+      "from": {
+        "Shape": 8
+      },
+      "to": {
+        "Shape": 9
+      },
+      "label": "",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 26,
+      "from": {
+        "Shape": 9
+      },
+      "to": {
+        "Shape": 10
+      },
+      "label": "Bearer token",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 27,
+      "from": {
+        "Shape": 9
+      },
+      "to": {
+        "Shape": 11
+      },
+      "label": "OIDC",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 28,
+      "from": {
+        "Shape": 10
+      },
+      "to": {
+        "Shape": 11
+      },
+      "label": "JWKS",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 29,
+      "from": {
+        "Shape": 10
+      },
+      "to": {
+        "Shape": 12
+      },
+      "label": "Verified claims",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 30,
+      "from": {
+        "Shape": 12
+      },
+      "to": {
+        "Shape": 13
+      },
+      "label": "SQL",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 31,
+      "from": {
+        "Shape": 12
+      },
+      "to": {
+        "Shape": 14
+      },
+      "label": "Cache",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 32,
+      "from": {
+        "Shape": 13
+      },
+      "to": {
+        "Shape": 15
+      },
+      "label": "PITR",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 33,
+      "from": {
+        "Shape": 12
+      },
+      "to": {
+        "Shape": 16
+      },
+      "label": "Enqueue",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 34,
+      "from": {
+        "Shape": 16
+      },
+      "to": {
+        "Shape": 17
+      },
+      "label": "Retries exhausted",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 35,
+      "from": {
+        "Shape": 16
+      },
+      "to": {
+        "Shape": 18
+      },
+      "label": "Dispatch",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 36,
+      "from": {
+        "Shape": 18
+      },
+      "to": {
+        "Shape": 20
+      },
+      "label": "Retrieve",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 37,
+      "from": {
+        "Shape": 18
+      },
+      "to": {
+        "Shape": 21
+      },
+      "label": "Generate",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 38,
+      "from": {
+        "Shape": 18
+      },
+      "to": {
+        "Shape": 19
+      },
+      "label": "Save",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 39,
+      "from": {
+        "Shape": 12
+      },
+      "to": {
+        "Shape": 19
+      },
+      "label": "Fetch",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 40,
+      "from": {
+        "Shape": 12
+      },
+      "to": {
+        "Shape": 22
+      },
+      "label": "",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 41,
+      "from": {
+        "Shape": 18
+      },
+      "to": {
+        "Shape": 22
+      },
+      "label": "",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    },
+    {
+      "id": 42,
+      "from": {
+        "Shape": 22
+      },
+      "to": {
+        "Shape": 23
+      },
+      "label": "Metrics, logs, traces",
+      "route": "Elbow",
+      "style": {
+        "stroke": [
+          30,
+          30,
+          30,
+          255
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stroke_width": 2.0,
+        "dashed": false,
+        "font_size": 14.0,
+        "dotted": false,
+        "sharp": false,
+        "opacity": 1.0,
+        "head_start": "None",
+        "head_end": "Arrow"
+      }
+    }
+  ],
+  "next_id": 42,
+  "assets": {}
+}

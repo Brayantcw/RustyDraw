@@ -504,6 +504,9 @@ impl RustyDraw {
                     if item(ui, "Open…", "⌘O") {
                         self.open(ctx);
                     }
+                    if item(ui, "Import architecture JSON…", "") {
+                        self.import_architecture(ctx);
+                    }
                     if item(ui, "Save", "⌘S") {
                         self.save(ctx, false);
                     }
@@ -527,6 +530,14 @@ impl RustyDraw {
                     if item(ui, "Present", "F5") {
                         self.start_presenting(ctx);
                     }
+                    ui.menu_button("Auto layout", |ui| {
+                        for (title, vertical) in [("Left to right", false), ("Top to bottom", true)] {
+                            if ui.add_enabled(self.doc.shapes.len() > 1, egui::Button::new(title)).clicked() {
+                                self.auto_layout(ctx, vertical);
+                                ui.close();
+                            }
+                        }
+                    });
                     ui.menu_button("Examples", |ui| {
                         ui.set_min_width(320.0);
                         for ex in crate::sample::Example::ALL {
@@ -806,22 +817,24 @@ impl RustyDraw {
         if self.editing == Some(sel) {
             return;
         }
-        let snapshot = self.doc.clone();
         let label = match sel {
-            crate::app::Sel::Shape(id) => self.doc.shape_mut(id).map(|s| &mut s.label),
-            crate::app::Sel::Arrow(id) => self.doc.arrow_mut(id).map(|a| &mut a.label),
+            crate::app::Sel::Shape(id) => self.doc.shape(id).map(|shape| shape.label.clone()),
+            crate::app::Sel::Arrow(id) => self.doc.arrow(id).map(|arrow| arrow.label.clone()),
         };
-        let Some(label) = label else { return };
+        let Some(mut label) = label else { return };
         section(ui, "Label");
         let changed = ui
-            .add(egui::TextEdit::multiline(label).desired_rows(1).desired_width(f32::INFINITY).hint_text("Double-click the shape to type here too"))
+            .add(egui::TextEdit::multiline(&mut label).desired_rows(1).desired_width(f32::INFINITY).hint_text("Double-click the shape to type here too"))
             .changed();
         if changed {
             // Consecutive keystrokes merge into one undo step.
             let now = ui.ctx().input(|i| i.time);
-            if now - self.last_prop_edit > 1.0 {
-                self.undo.push(snapshot);
-                self.redo.clear();
+            if now - self.last_prop_edit > 1.0 || self.undo.is_empty() || !self.redo.is_empty() {
+                self.checkpoint();
+            }
+            match sel {
+                crate::app::Sel::Shape(id) => self.doc.shape_mut(id).unwrap().label = label,
+                crate::app::Sel::Arrow(id) => self.doc.arrow_mut(id).unwrap().label = label,
             }
             self.last_prop_edit = now;
             self.dirty = true;

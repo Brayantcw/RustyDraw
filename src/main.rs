@@ -1,8 +1,10 @@
 mod app;
 mod canvas;
+mod cli;
 mod components;
 mod export;
 mod icons;
+mod layout;
 mod model;
 mod packs;
 mod present;
@@ -13,6 +15,15 @@ mod svg;
 mod ui;
 
 fn main() -> eframe::Result {
+    if let Some(command) = std::env::args_os().nth(1)
+        && !command.to_string_lossy().starts_with("-psn_")
+    {
+        if let Err(error) = cli::run() {
+            eprintln!("{}", serde_json::json!({"error": error}));
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
             .with_title("RustyDraw")

@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 pub type Id = u64;
 
-#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Hash)]
 pub enum Kind {
     Rect,
     Ellipse,

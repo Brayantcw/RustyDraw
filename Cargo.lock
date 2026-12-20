@@ -2944,6 +2944,7 @@ dependencies = [
  "arboard",
  "base64",
  "eframe",
+ "petgraph",
  "resvg",
  "rfd",
  "serde",

@@ -233,11 +233,19 @@ impl RustyDraw {
                 v.to_bits().hash(&mut h);
             }
             s.label.len().hash(&mut h);
-            std::mem::discriminant(&s.kind).hash(&mut h);
+            s.kind.hash(&mut h);
         }
         for a in &self.doc.arrows {
             a.id.hash(&mut h);
-            format!("{:?}{:?}{:?}{}", a.from, a.to, a.route, a.label).hash(&mut h);
+            for end in [a.from, a.to] {
+                std::mem::discriminant(&end).hash(&mut h);
+                match end {
+                    End::Shape(id) => id.hash(&mut h),
+                    End::Point(point) => point.map(f32::to_bits).hash(&mut h),
+                }
+            }
+            std::mem::discriminant(&a.route).hash(&mut h);
+            a.label.hash(&mut h);
             a.style.font_size.to_bits().hash(&mut h);
         }
         let key = h.finish();
@@ -249,6 +257,22 @@ impl RustyDraw {
     }
 
     // ---------- editing operations ----------
+
+    pub fn auto_layout(&mut self, ctx: &egui::Context, vertical: bool) {
+        if self.doc.arrows.iter().any(|arrow| !matches!((arrow.from, arrow.to), (End::Shape(_), End::Shape(_)))) {
+            self.notify(ctx, "Auto layout requires attached arrows");
+            return;
+        }
+        let parents = crate::layout::containers(&self.doc);
+        let mut arranged = self.doc.clone();
+        if let Err(error) = crate::layout::grouped(&mut arranged, &parents, vertical) {
+            self.notify(ctx, error);
+            return;
+        }
+        self.checkpoint();
+        self.doc = arranged;
+        self.fit_pending = true;
+    }
 
     pub fn add_shape(&mut self, kind: Kind, rect: Rect, label: &str) -> Id {
         self.checkpoint();
@@ -603,6 +627,23 @@ impl RustyDraw {
             && !self.icons.has_pack(pack)
         {
             self.notify(ctx, format!("Using built-in shapes: download the {pack} icons in the library for the official ones"));
+        }
+    }
+
+    pub fn import_architecture(&mut self, ctx: &egui::Context) {
+        let Some(path) = rfd::FileDialog::new().add_filter("Architecture", &["json"]).pick_file() else {
+            return;
+        };
+        match std::fs::read_to_string(path).map_err(|error| error.to_string()).and_then(|input| crate::cli::build(&input)) {
+            Ok(doc) => {
+                self.checkpoint();
+                self.doc = doc;
+                self.sel.clear();
+                self.editing = None;
+                self.path = None;
+                self.fit_pending = true;
+            }
+            Err(error) => self.notify(ctx, format!("Could not import: {error}")),
         }
     }
 

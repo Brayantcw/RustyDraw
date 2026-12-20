@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "rustydraw": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/agent/index.mjs", "mcp"]
+    }
+  }
+}
